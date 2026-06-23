@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner With Us | Earn Your Karma</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        /* Custom radio button color */
+        input[type="radio"]:checked { accent-color: #059669; }
+    </style>
+</head>
+<body class="bg-slate-200 text-emerald-900 flex flex-col min-h-screen">
+
+    <nav class="flex justify-between items-center py-6 px-6 md:px-10 bg-slate-100 shadow-sm border-b border-slate-300">
+        <div class="text-2xl font-bold text-emerald-950 tracking-tight">
+            <a href="index.html">Earn Your <span class="text-emerald-500">Karma</span></a>
+        </div>
+        
+        <div class="hidden md:flex space-x-6 font-medium text-emerald-800 items-center">
+            <a href="ngos.html" class="hover:text-emerald-600 transition">NGOs</a>
+            <a href="brands.html" class="hover:text-emerald-600 transition">Brands</a>
+            <a href="dashboard.html" class="hover:text-emerald-600 transition">Dashboard</a>
+            <a href="dashboard.html" class="bg-emerald-600 text-white px-5 py-2 rounded-lg hover:bg-emerald-700 transition shadow-md">My Account</a>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 py-16 flex-grow w-full">
+        
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-emerald-950 mb-4">Join the Ecosystem</h1>
+            <p class="text-lg text-emerald-800 max-w-2xl mx-auto">
+                Whether you are an NGO looking for funding or a brand ready to reward impact, submit your details below to become a verified partner.
+            </p>
+        </div>
+
+        <div class="bg-slate-100 rounded-2xl shadow-lg border border-slate-300 p-8 md:p-12 relative overflow-hidden">
+            
+            <div class="absolute -top-16 -right-16 w-64 h-64 bg-emerald-100 rounded-full opacity-50 pointer-events-none"></div>
+
+            <form onsubmit="submitApplication(event)" class="relative z-10">
+                
+                <div class="mb-8 p-6 bg-slate-50 border border-slate-200 rounded-xl">
+                    <label class="block text-lg font-bold text-emerald-950 mb-4">I am registering as a:</label>
+                    <div class="flex flex-col sm:flex-row gap-6">
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="radio" name="orgType" value="NGO" class="w-5 h-5" required checked onclick="updateFormText('NGO')">
+                            <span class="text-emerald-900 font-semibold text-lg">Verified NGO</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="radio" name="orgType" value="Brand Partner" class="w-5 h-5" required onclick="updateFormText('Brand')">
+                            <span class="text-emerald-900 font-semibold text-lg">Brand Partner</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-emerald-900 mb-2">Organization Name</label>
+                        <input type="text" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:border-emerald-500 text-emerald-950" placeholder="e.g. Heritage Trust" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-emerald-900 mb-2">Website URL</label>
+                        <input type="url" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:border-emerald-500 text-emerald-950" placeholder="https://..." required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-emerald-900 mb-2">Contact Person Name</label>
+                        <input type="text" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:border-emerald-500 text-emerald-950" placeholder="Your Name" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-emerald-900 mb-2">Official Email Address</label>
+                        <input type="email" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:border-emerald-500 text-emerald-950" placeholder="hello@organization.org" required>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <label id="dynamicLabel" class="block text-sm font-semibold text-emerald-900 mb-2">Briefly describe your cause and funding goals:</label>
+                    <textarea rows="4" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:border-emerald-500 text-emerald-950 resize-none" placeholder="Provide a brief description..." required></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-600 text-white font-bold py-4 rounded-xl hover:bg-emerald-700 transition shadow-md text-lg">Submit Application for Verification</button>
+            </form>
+
+        </div>
+    </main>
+
+    <footer class="bg-slate-100 border-t border-slate-300 mt-auto py-8">
+        <div class="max-w-6xl mx-auto px-6 text-center md:text-left md:flex justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <div class="text-xl font-bold text-emerald-950 tracking-tight">
+                    Earn Your <span class="text-emerald-500">Karma</span>
+                </div>
+            </div>
+            <div class="space-x-4 text-sm font-medium text-emerald-800">
+                <a href="#" class="hover:text-emerald-600 transition">Privacy Policy</a>
+                <a href="#" class="hover:text-emerald-600 transition">Contact Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Changes the label text depending on whether they select NGO or Brand
+        function updateFormText(type) {
+            let label = document.getElementById("dynamicLabel");
+            if (type === 'NGO') {
+                label.innerText = "Briefly describe your cause and funding goals:";
+            } else {
+                label.innerText = "What type of coupons/discounts can your brand offer to our donors?";
+            }
+        }
+
+        // Handles the submission
+        function submitApplication(event) {
+            event.preventDefault(); // Prevents page reload
+            
+            // Find out which radio button is checked
+            let orgType = document.querySelector('input[name="orgType"]:checked').value;
+            
+            alert(`Thank you! Your application to join as a ${orgType} has been securely submitted.\n\nOur verification team will review your details and reach out via email within 48 hours.`);
+            
+            // Send them back to the homepage
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>
